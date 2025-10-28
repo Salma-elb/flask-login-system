@@ -1,0 +1,621 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: url('/static/back.jpg') no-repeat center center fixed; /* Image de fond */
+    background-size: cover; /* Couvre toute la page */
+    display: flex;
+    flex-direction: column;
+}
+header {
+    color: #ffffff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+header h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: white;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+header h1:hover {
+    transform: translateY(-3px);
+    color: #9b59b6; 
+}
+/* Boutons de navigation */
+.nav-buttons a {
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 25px;
+    margin-left: 15px;
+    background: #9b59b6; 
+    border-radius: 30px; 
+    font-weight: 600;
+    font-size: 16px;
+    transition: background 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+.nav-buttons a:first-child {
+    background: #3498db; 
+}
+/* Effet de survol pour les boutons */
+.nav-buttons a:hover {
+    background: #34495e;
+    transform: scale(1.05); /* Légère expansion */
+}
+/* Bouton "Se connecter" au survol */
+.nav-buttons a:first-child:hover {
+    background: #2980b9; /* Bleu foncé au survol */
+}
+.content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.5); 
+    border-radius: 30px; /* Coins arrondis */
+    max-width: 700px; /* Largeur maximale */
+    min-width: 500px; /* Largeur minimale */
+    height: auto;
+    min-height: 400px; /* Hauteur minimale */
+    margin-top: 55px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); 
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Bordure légère */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+/* Navigation */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espacement entre les éléments */
+}
+nav span {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 500;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+/* Effet au survol du texte */
+nav span:hover {
+    transform: translateY(-3px); /* Déplacement vers le haut */
+    color: #34495e 
+}
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 25px;
+    background: #9b59b6; /* Violet simple */
+    border-radius: 30px; /* Coins arrondis */
+    font-weight: 600;
+    font-size: 16px;
+    transition: background 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+nav a:first-child {
+    background: #3498db; 
+}
+nav a:hover {
+    background: #34495e; 
+    transform: scale(1.05); /* Légère expansion */
+}
+nav a:first-child:hover {
+    background: #2980b9;
+}
+/* Section de contenu (.content et .container) */
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.2); 
+    border-radius: 30px; /* Coins arrondis */
+    max-width: 700px; /* Largeur maximale */
+    min-width: 500px; /* Largeur minimale */
+    height: auto;
+    min-height: 400px; /* Hauteur minimale */
+    margin-top: 20px;
+    margin-bottom: 10px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); /* Ombre douce */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Bordure légère */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.content:hover, .container:hover {
+    transform: translateY(-5px); /* Légère élévation */
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2); 
+}
+/* Style pour les titres dans .content et .container */
+.content h1, .container h1 {
+    font-size: 48px; 
+    font-weight: 700; 
+    color: #4b0082; 
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 5px rgba(107, 72, 255, 0.3); 
+    transition: transform 0.3s ease;
+}
+.content h1:hover,.container h1:hover {
+    transform: scale(1.05); /* Légère expansion au survol */
+}
+/* Style pour les paragraphes dans .content et .container */
+.content p,.container p {
+    font-size: 18px; 
+    font-weight: 400; 
+    color: #2c3e50;
+    max-width: 400px; 
+    line-height: 1.8; /* Espacement entre les lignes */
+    padding: 10px 20px; 
+    border-radius: 12px; /* Coins arrondis */
+    background: rgba(240, 248, 255, 0.8); 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); 
+    transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+.content p:hover, .container p:hover {
+    background: rgba(240, 248, 255, 0.9); 
+    color: #34495e; 
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); 
+}
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.login-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    max-width: 400px;
+    margin: 55px auto 0;
+    margin-top: 50px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.btn1 {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: #9b59b6; 
+    border: none;
+    border-radius: 30px;
+    margin-left: 40px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espacement entre icône et texte */
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+.btn1:hover {
+    background: #34495e;
+    transform: scale(1.05);
+}
+.login-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+.login-box h2 {
+    font-size: 32px;
+    font-weight: 600;
+    color: #4b0082;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 5px rgba(107, 72, 255, 0.3);
+}
+/* Messages d'erreur et de succès */
+.login-box .error {
+    color: #e74c3c; /* Rouge clair */
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 15px;
+    padding: 3px 15px;
+    background: rgba(231, 76, 60, 0.1);
+    border-radius: 8px;
+}
+.login-box .success {
+    color: #27ae60; /* Vert clair */
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    padding: 8px 15px;
+    background: rgba(39, 174, 96, 0.1);
+    border-radius: 8px;
+}
+/* Groupes d'entrée (email et mot de passe) */
+.input-group {
+    margin-bottom: 20px;
+    width: 100%;
+}
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    color: #2c3e50;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    outline: none;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.input-group input:focus {
+    background: rgba(255, 255, 255, 1);
+    border-color: #9b59b6;
+    box-shadow: 0 0 8px rgba(155, 89, 182, 0.3);
+}
+
+.input-group input::placeholder {
+    color: #7f8c8d;
+}
+/* Liens d'authentification */
+.auth-links {
+    margin-top: 20px;
+}
+.auth-links p {
+    font-size: 14px;
+    color: #2c3e50;
+}
+.auth-links a {
+    color: #9b59b6;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+.auth-links a:hover {
+    color: #34495e;
+}
+/* Boîte de connexion/inscription */
+.login-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 23px;
+    max-width: 450px;
+    max-height: 407.5px;
+    margin-top: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.login-box h2 {
+    font-size: 32px;
+    font-weight: 600;
+    color: #4b0082;
+    margin-bottom: 0px;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 5px rgba(107, 72, 255, 0.3);
+}
+/* Messages d'erreur */
+.login-box .error1 {
+    color: #e74c3c; /* Rouge clair */
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    padding: 1px 5px;
+    background: rgba(231, 76, 60, 0.1);
+    border-radius: 8px;
+}
+.auth-links p {
+    font-size: 14px;
+    color: #2c3e50;
+    margin-bottom: 18px;
+}
+.auth-links a:hover {
+    color: #3498db;
+}
+/* Boîte de profil */
+.profile-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.5); /* Fond légèrement plus opaque */
+    border-radius: 15px;
+    max-width: 450px;
+    margin: 40px auto; /* Centrage avec une marge supérieure */
+    border: 1px solid rgba(0, 0, 0, 0.1); /* Bordure subtile */
+}
+/* En-tête du profil */
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.profile-icon {
+    font-size: 50px;
+    color: #2c3e50; /* Couleur plus neutre */
+    margin-bottom: 8px;
+}
+.profile-box h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #2c3e50; /* Couleur sombre et élégante */
+    letter-spacing: 0.5px;
+}
+/* Texte d'introduction */
+.intro-text {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+/* Détails du profil */
+.profile-details {
+    list-style: none;
+    width: 100%;
+    margin-bottom: 25px;
+    padding: 0;
+}
+.profile-details li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: rgba(245, 245, 245, 0.9); /* Fond gris très clair */
+    border-radius: 8px;
+    margin-bottom: 8px;
+    gap: 0; /* Aucun espace entre label et value */
+    font-size: 0; /* Supprime l'espace inline */
+}
+.profile-details li:hover {
+    background: rgba(245, 245, 245, 1); 
+}
+.profile-details .label {
+    font-size: 15px; 
+    font-weight: 500;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+}
+.profile-details .label i {
+    color: #6a0dad; 
+}
+.profile-details .value {
+    font-size: 15px;
+    font-weight: 500;
+    color: #444;
+    margin: 0;
+}
+/* Actions du profil */
+.profile-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Style des boutons */
+.profile-actions .btnn,
+.profile-actions .btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 15px;
+    background: #6a0dad; /* Violet pour les boutons */
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+.profile-actions .btnn:hover,
+.profile-actions .btn:hover {
+    background: #8a2be2; 
+}
+.profile-actions .logout-btn {
+    background: #e74c3c; 
+}
+.profile-actions .logout-btn:hover {
+    background: #c0392b; 
+}
+/* Messages d'erreur et de succès */
+.error,.success {
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 15px;
+    font-size: 14px;
+    width: 100%;
+    text-align: center;
+}
+.error {
+    background: rgba(231, 76, 60, 0.1); /* Fond rouge clair */
+    color: #e74c3c;
+}
+.success {
+    background: rgba(46, 204, 113, 0.1); /* Fond vert clair */
+    color: #2ecc71;
+}
+/* Boutons génériques */
+.btn {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: #9b59b6; 
+    border: none;
+    border-radius: 30px;
+    margin-left: 48px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espacement entre icône et texte */
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+.btn:hover {
+    background: #34495e;
+    transform: scale(1.05);
+}
+/* Bouton de déconnexion */
+.logout-btn {
+    background: #e74c3c; /* Rouge pour la déconnexion */
+    margin-left: 20px;
+}
+.logout-btn:hover {
+    background: #c0392b; /* Rouge plus foncé au survol */
+}
+/* Messages d'erreur et de succès */
+.profile-box .error {
+    color: #e74c3c; /* Rouge clair */
+    font-size: 16px;
+    font-weight: 500;
+    margin-top: 20px;
+    padding: 8px 15px;
+    background: rgba(231, 76, 60, 0.1);
+    border-radius: 8px;
+}
+.profile-box .success {
+    color: #27ae60; /* Vert clair */
+    font-size: 16px;
+    font-weight: 500;
+    margin-top: 20px;
+    padding: 8px 15px;
+    background: rgba(39, 174, 96, 0.1);
+    border-radius: 8px;
+}
+/* Conteneur principal */
+.login-box1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.6); /* Fond légèrement opaque */
+    border-radius: 12px;
+    max-width: 400px;
+    margin: 50px auto; /* Centrage avec une marge supérieure */
+    border: 1px solid rgba(0, 0, 0, 0.05); /* Bordure subtile */
+}
+/* Titre */
+.login-box1 h2 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #2c3e50; /* Couleur sombre et élégante */
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+/* Formulaire */
+.login-box1 form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espacement entre les champs */
+}
+/* Groupes d'input */
+.input-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.input-group input {
+    padding: 10px 15px;
+    font-size: 15px;
+    color: #333;
+    background: rgba(245, 245, 245, 0.9); /* Fond gris clair */
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    outline: none;
+    transition: border 0.3s ease;
+}
+.input-group input:focus {
+    border: 1px solid #6a0dad; /* Violet pour le focus */
+}
+/* Placeholder */
+.input-group input::placeholder {
+    color: #888;
+    font-weight: 400;
+}
+/* Bouton de soumission */
+.login-box1 .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 20px;
+    background: #8a2be2; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 500;
+    margin-right: 35px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+.login-box1 .btn:hover {
+    background: #8a2be2;
+}
+/* Liens d'authentification */
+.auth-links1 {
+    margin-top: 20px;
+    margin-left: 15px;
+}
+.auth-links1 p {
+    margin: 0;
+    font-size: 14px;
+}
+.auth-links1 a {
+    color:  #9b59b6; 
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.3s ease;
+}
+.auth-links1 a:hover {
+    color: #8a2be2; 
+}

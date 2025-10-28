@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block title %}Inscription{% endblock %}
+{% block content %}
+    <div class="login-box">
+        <h2>Inscription</h2>
+        {% if error %}
+            <p class="error1">{{ error }}</p>
+        {% endif %}
+        <form action="{{ url_for('user.signup') }}" method="post">
+            <div class="input-group name">
+                <input type="text" name="name" placeholder="Nom complet" required>
+            </div>
+            <div class="input-group email">
+                <input type="email" name="email" placeholder="Adresse Email" required>
+            </div>
+            <div class="input-group password">
+                <input type="password" name="password" placeholder="Mot de passe" required>
+            </div>
+            <button type="submit" class="btn">S'Inscrire</button>
+        </form>
+        <div class="auth-links">
+            <p>Déjà un compte ? <a href="{{ url_for('user.login_page') }}">Connectez-vous</a></p>
+        </div>
+    </div>
+{% endblock %}

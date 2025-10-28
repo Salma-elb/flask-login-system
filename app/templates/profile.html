@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block title %}Profil{% endblock %}
+{% block content %}
+    <div class="profile-box">
+        <div class="profile-header">
+            <div class="profile-icon">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <h2>Votre Profil</h2>
+        </div>    
+        <ul class="profile-details">
+            <li>
+                <span class="label"><i class="fas fa-user"></i> Nom :</span>
+                <strong class="value">{{ name }}</strong>
+            </li>
+            <li>
+                <span class="label"><i class="fas fa-envelope"></i> Email :</span>
+                <strong class="value">{{ email }}</strong>
+            </li>
+            <li>
+                <span class="label"><i class="fas fa-calendar-alt"></i> Date d'inscription :</span>
+                <strong class="value">{{ created_at }}</strong>
+            </li>
+        </ul>
+
+        <div class="profile-actions">
+            <a href="{{ url_for('user.update_profile') }}" class="btnn">
+                <i class="fas fa-edit"></i> Modifier
+            </a>
+            <a href="{{ url_for('user.logout') }}" class="btnn logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Déconnexion
+            </a>
+        </div>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        {% if success %}
+            <div class="success">{{ success }}</div>
+        {% endif %}
+    </div>
+{% endblock %}

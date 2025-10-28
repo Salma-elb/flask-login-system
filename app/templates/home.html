@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Mon Espace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Mon Espace</h1>
+        <div class="nav-buttons">
+            <a href="{{ url_for('user.login') }}">Se connecter</a>
+            <a href="{{ url_for('user.profile') }}">S'inscrire</a>
+        </div>
+    </header>
+    <main class="content">
+        <h1>Bienvenu</h1>
+        <p>Sur votre espace personnel</p>
+    </main>
+</body>
+</html>
